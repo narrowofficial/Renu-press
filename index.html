@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Renu Press — Easy, One-Stop Printing | Saharsa & Pan Bihar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-dark: #58208A;
+      --purple-main: #6B2BA6;
+      --purple-light: #F3ECFA;
+      --orange-cta: #F28B30;
+      --orange-hover: #E0781E;
+      --text-dark: #1E1E24;
+      --text-muted: #5A5A66;
+      --bg-page: #FFFFFF;
+      --bg-soft: #F6F7FA;
+      --border-light: #E8E8EE;
+      --whatsapp: #25D366;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #EFEFF4;
+      color: var(--text-dark);
+      line-height: 1.38;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-page);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0,0,0,0.08);
+      padding-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 1180px;
+      }
+    }
+
+    /* Inline SVG utility */
+    .ico {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* 1. Top Scrolling Headline Bar (Left to Right) */
+    .top-marquee {
+      background: var(--purple-main);
+      color: #FFFFFF;
+      height: 30px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      width: max-content;
+      animation: scrollLeftToRight 22s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .marquee-item .hl {
+      color: #FFE066;
+      font-weight: 700;
+    }
+
+    .marquee-item svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @keyframes scrollLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    /* 2. Slim Compact Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      position: relative;
+    }
+
+    .icon-btn:active { background: var(--bg-soft); }
+
+    .icon-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      fill: none;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .brand-logo-img {
+      height: 30px;
+      width: auto;
+      max-width: 145px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-tagline {
+      font-size: 7.5px;
+      color: var(--purple-main);
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 3px;
+      right: 2px;
+      background: var(--purple-main);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 700;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+      border: 1.5px solid #fff;
+    }
+
+    /* Search Bar */
+    .search-bar-wrap {
+      display: none;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 50px;
+      z-index: 95;
+    }
+
+    .search-bar-wrap.active { display: block; }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 7px 11px;
+      gap: 8px;
+    }
+
+    .search-input-box input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 13.5px;
+      outline: none;
+      color: var(--text-dark);
+    }
+
+    /* 3. Category Icons Strip — NO background boxes, Orange & Purple SVG Icons */
+    .categories-strip {
+      display: flex;
+      overflow-x: auto;
+      gap: 14px;
+      padding: 14px 12px 14px;
+      scrollbar-width: none;
+      background: #FFFFFF;
+    }
+
+    .categories-strip::-webkit-scrollbar { display: none; }
+
+    .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 70px;
+      text-decoration: none;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .cat-icon-nobg {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+
+    .cat-icon-nobg svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .cat-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.22;
+      color: #222;
+    }
+
+    /* 4. Hero 2x2 Promo Cards Grid */
+    .promo-section { padding: 2px 12px 14px; }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .promo-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .promo-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+      padding: 13px 10px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .promo-card img.bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .promo-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.3) 55%, rgba(0,0,0,0.12) 100%);
+    }
+
+    .promo-card.dark-theme .promo-overlay {
+      background: linear-gradient(180deg, rgba(16, 12, 46, 0.88) 0%, rgba(16, 12, 46, 0.45) 55%, rgba(0,0,0,0.2) 100%);
+    }
+
+    .promo-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .promo-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--purple-dark);
+      line-height: 1.25;
+      margin-bottom: 7px;
+    }
+
+    .promo-card.dark-theme .promo-title { color: #FFFFFF; }
+
+    .promo-btn {
+      display: inline-block;
+      background: var(--orange-cta);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* 5. Section Block */
+    .section-block { padding: 18px 12px 6px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .section-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--purple-main);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .see-all-link {
+      color: var(--purple-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .carousel-row {
+      display: flex;
+      overflow-x: auto;
+      gap: 11px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .carousel-row::-webkit-scrollbar { display: none; }
+
+    /* Startup Essential Card */
+    .essential-card {
+      min-width: 188px;
+      max-width: 188px;
+      background: #F4F5F8;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      text-align: center;
+      padding-bottom: 12px;
+    }
+
+    .essential-card-top { padding: 12px 10px 8px; }
+
+    .essential-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .essential-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .essential-img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    .explore-btn {
+      background: var(--orange-cta);
+      color: #fff;
+      border: none;
+      padding: 6px 18px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* Product Cards */
+    .prod-card {
+      min-width: 158px;
+      max-width: 158px;
+      background: #FFFFFF;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .prod-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--orange-cta);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .prod-badge.popular { background: #E0A800; }
+
+    .prod-img-box {
+      width: 100%;
+      height: 140px;
+      background: #F4F4F7;
+      overflow: hidden;
+    }
+
+    .prod-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .prod-info {
+      padding: 9px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .prod-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prod-price {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .prod-qty {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: #1C1326;
+      color: #E2D9EC;
+      padding: 26px 16px 32px;
+      margin-top: 26px;
+    }
+
+    .footer h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .footer p {
+      font-size: 12.5px;
+      color: #C7BBD4;
+      margin-bottom: 7px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .footer p svg {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .footer-pill {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-copy {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 11px;
+      color: #9A8BA8;
+      text-align: center;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+      z-index: 200;
+      text-decoration: none;
+    }
+
+    .whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    /* Drawers */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 300;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 82%;
+      max-width: 320px;
+      background: #FFFFFF;
+      z-index: 310;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .drawer.left { left: 0; transform: translateX(-100%); }
+    .drawer.right { right: 0; transform: translateX(100%); }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 14px 16px;
+      background: var(--purple-main);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 { font-family: 'Poppins', sans-serif; font-size: 15.5px; }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .drawer-body { padding: 12px 14px; overflow-y: auto; flex: 1; }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border-light);
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .menu-link-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      gap: 10px;
+    }
+
+    .cart-item-info h5 { font-size: 13px; font-weight: 600; }
+    .cart-item-info p { font-size: 12px; color: var(--purple-main); font-weight: 700; }
+
+    .remove-item {
+      background: #FEECEE;
+      color: #D92D20;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      padding: 14px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-soft);
+    }
+
+    .checkout-wa-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E1E24;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- 1. Scrolling Headline Bar (SVG icons, no emojis) -->
+    <div class="top-marquee">
+      <div class="marquee-track">
+        <span class="marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span class="hl">Pan Bihar Service</span>
+        </span>
+        <span class="marquee-item">
+          <svg viewBox="0 0 24 24" fill="#F28B30" stroke="#F28B30" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Good Service &amp; Premium Quality
+        </span>
+        <span class="marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFE066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Business, Marketing, Wedding &amp; Books Printing
+        </span>
+        <span class="marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Packaging &amp; Label Printing
+        </span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span class="hl">Pan Bihar Service</span>
+        </span>
+        <span class="marquee-item">
+          <svg viewBox="0 0 24 24" fill="#F28B30" stroke="#F28B30" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Good Service &amp; Premium Quality
+        </span>
+        <span class="marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFE066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Business, Marketing, Wedding &amp; Books Printing
+        </span>
+        <span class="marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Packaging &amp; Label Printing
+        </span>
+      </div>
+    </div>
+
+    <!-- 2. Slim Sticky Header -->
+    <header class="header">
+      <button class="icon-btn" id="menuOpenBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      </button>
+
+      <a href="#" class="brand-logo-wrap">
+        <img
+          src="https://i.ibb.co/xqd8HFDb/file-0000000006548211a65e65c166e02104.png"
+          alt="Renu Press Logo"
+          class="brand-logo-img"
+        />
+        <span class="brand-tagline">easy, one-stop printing</span>
+      </a>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="cartOpenBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 002 1.5h8.2a2 2 0 002-1.6L21 7H6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Bar (SVG Icon) -->
+    <div class="search-bar-wrap" id="searchBarWrap">
+      <div class="search-input-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B2BA6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" id="searchInput" placeholder="Search Visiting Cards, Flex, Wedding Cards, Books..." />
+      </div>
+    </div>
+
+    <!-- 3. Category Icons Strip — NO background, Orange & Purple SVG Icons -->
+    <section class="categories-strip">
+      <div class="cat-item" onclick="quickFilter('calendar')">
+        <div class="cat-icon-nobg">
+          <!-- Calendar & Diaries -->
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="10" width="36" height="32" rx="4" stroke="#6B2BA6" stroke-width="3"/>
+            <path d="M6 19h36" stroke="#6B2BA6" stroke-width="3"/>
+            <path d="M16 5v9M32 5v9" stroke="#F28B30" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="13" y="25" width="6" height="6" rx="1" fill="#F28B30"/>
+            <rect x="22" y="25" width="6" height="6" rx="1" fill="#6B2BA6"/>
+            <rect x="31" y="25" width="6" height="6" rx="1" fill="#F28B30"/>
+            <rect x="13" y="33" width="6" height="5" rx="1" fill="#6B2BA6"/>
+            <rect x="22" y="33" width="6" height="5" rx="1" fill="#F28B30"/>
+          </svg>
+        </div>
+        <span class="cat-label">Calendars &amp;<br>Diaries</span>
+      </div>
+
+      <div class="cat-item" onclick="scrollToSection('businessSection')">
+        <div class="cat-icon-nobg">
+          <!-- Business & Offices -->
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="9" y="7" width="22" height="35" rx="2" stroke="#6B2BA6" stroke-width="3"/>
+            <path d="M31 19h8a2 2 0 012 2v21H31" stroke="#F28B30" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="15" y="14" width="4" height="4" fill="#F28B30"/>
+            <rect x="22" y="14" width="4" height="4" fill="#F28B30"/>
+            <rect x="15" y="22" width="4" height="4" fill="#6B2BA6"/>
+            <rect x="22" y="22" width="4" height="4" fill="#6B2BA6"/>
+            <rect x="17" y="32" width="6" height="10" fill="#F28B30"/>
+          </svg>
+        </div>
+        <span class="cat-label">Business &amp;<br>Offices</span>
+      </div>
+
+      <div class="cat-item" onclick="scrollToSection('marketingSection')">
+        <div class="cat-icon-nobg">
+          <!-- Marketing & Ads (Megaphone) -->
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M37 9L17 18H9a3 3 0 00-3 3v6a3 3 0 003 3h8l20 9V9z" stroke="#6B2BA6" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M16 30l3 10h5l-2-10" stroke="#F28B30" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M41 18c2 2 2 10 0 12" stroke="#F28B30" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="cat-label">Marketing &amp;<br>Ads</span>
+      </div>
+
+      <div class="cat-item" onclick="scrollToSection('weddingSection')">
+        <div class="cat-icon-nobg">
+          <!-- Wedding & Cards (Envelope + Heart) -->
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="5" y="11" width="38" height="27" rx="3" stroke="#6B2BA6" stroke-width="3"/>
+            <path d="M6 13l18 14L42 13" stroke="#6B2BA6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 31s-6-3.7-6-7.2c0-2 1.6-3.4 3.4-3.4 1.1 0 2.1.6 2.6 1.5.5-.9 1.5-1.5 2.6-1.5 1.8 0 3.4 1.4 3.4 3.4 0 3.5-6 7.2-6 7.2z" fill="#F28B30"/>
+          </svg>
+        </div>
+        <span class="cat-label">Wedding &amp;<br>Cards</span>
+      </div>
+
+      <div class="cat-item" onclick="scrollToSection('booksSection')">
+        <div class="cat-icon-nobg">
+          <!-- Books & School -->
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 12C19 9 11 9 6 12v25c5-3 13-3 18 0V12z" stroke="#6B2BA6" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 12c5-3 13-3 18 0v25c-5-3-13-3-18 0V12z" stroke="#F28B30" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M11 19h8M11 25h8" stroke="#F28B30" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M29 19h8M29 25h8" stroke="#6B2BA6" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="cat-label">Books &amp;<br>School</span>
+      </div>
+
+      <div class="cat-item" onclick="scrollToSection('packagingSection')">
+        <div class="cat-icon-nobg">
+          <!-- Packaging & Labels (Box) -->
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 5L7 14v20l17 9 17-9V14L24 5z" stroke="#6B2BA6" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M7 14l17 9 17-9" stroke="#F28B30" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 23v20" stroke="#F28B30" stroke-width="3" stroke-linecap="round"/>
+            <path d="M15.5 9.5l17 9" stroke="#F28B30" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="cat-label">Packaging &amp;<br>Labels</span>
+      </div>
+    </section>
+
+    <!-- 4. 2x2 Promo Cards Grid -->
+    <section class="promo-section">
+      <div class="promo-grid">
+        <div class="promo-card" onclick="addToCart('Personalised Calendars & Diaries', 250)">
+          <img class="bg-img" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80" alt="Calendars" />
+          <div class="promo-overlay"></div>
+          <div class="promo-content">
+            <h3 class="promo-title">Personalised Calendars &amp; Diaries</h3>
+            <button class="promo-btn">Explore &amp; Personalise</button>
+          </div>
+        </div>
+
+        <div class="promo-card" onclick="scrollToSection('businessSection')">
+          <img class="bg-img" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80" alt="Business Printing" />
+          <div class="promo-overlay"></div>
+          <div class="promo-content">
+            <h3 class="promo-title">Business &amp; Office Printing</h3>
+            <button class="promo-btn">Explore Now</button>
+          </div>
+        </div>
+
+        <div class="promo-card" onclick="scrollToSection('marketingSection')">
+          <img class="bg-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Marketing Printing" />
+          <div class="promo-overlay"></div>
+          <div class="promo-content">
+            <h3 class="promo-title">Flex, Vinyl &amp; Glow Boards</h3>
+            <button class="promo-btn">Explore Services</button>
+          </div>
+        </div>
+
+        <div class="promo-card dark-theme" onclick="scrollToSection('weddingSection')">
+          <img class="bg-img" src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=600&q=80" alt="Wedding Cards" />
+          <div class="promo-overlay"></div>
+          <div class="promo-content">
+            <h3 class="promo-title">Wedding &amp; Invitation Cards</h3>
+            <button class="promo-btn">Explore Cards</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Startup & Business Essentials -->
+    <section class="section-block" id="essentialsSection">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Startup &amp; Business Essentials</div>
+          <h2 class="section-title">Everything Your Business Needs</h2>
+        </div>
+        <a href="#businessSection" class="see-all-link">See all →</a>
+      </div>
+
+      <div class="carousel-row">
+        <div class="essential-card" data-name="calendar diaries notebooks" onclick="addToCart('Calendars & Diaries Pack', 250)">
+          <div class="essential-card-top">
+            <h3 class="essential-title">Calendars &amp; Diaries</h3>
+            <p class="essential-sub">Calendars - Diaries - Notebooks</p>
+          </div>
+          <img class="essential-img" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80" alt="Calendars" />
+          <div><button class="explore-btn">Explore →</button></div>
+        </div>
+
+        <div class="essential-card" data-name="visiting cards letterheads" onclick="scrollToSection('businessSection')">
+          <div class="essential-card-top">
+            <h3 class="essential-title">Office Stationery</h3>
+            <p class="essential-sub">Cards - Letterheads - Bill Books</p>
+          </div>
+          <img class="essential-img" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=500&q=80" alt="Stationery" />
+          <div><button class="explore-btn">Explore →</button></div>
+        </div>
+
+        <div class="essential-card" data-name="flex banner glow board" onclick="scrollToSection('marketingSection')">
+          <div class="essential-card-top">
+            <h3 class="essential-title">Flex &amp; Light Boards</h3>
+            <p class="essential-sub">Ads - Glow Sign - Standees</p>
+          </div>
+          <img class="essential-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=80" alt="Flex" />
+          <div><button class="explore-btn">Explore →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Business & Offices -->
+    <section class="section-block" id="businessSection">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">1. Business &amp; Office Printing</div>
+          <h2 class="section-title">Business &amp; Offices</h2>
+        </div>
+        <a href="#marketingSection" class="see-all-link">See all →</a>
+      </div>
+
+      <div class="carousel-row">
+        <div class="prod-card" data-name="visiting cards" onclick="addToCart('Visiting Cards', 236)">
+          <span class="prod-badge">Bestseller</span>
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80" alt="Visiting Cards" /></div>
+          <div class="prod-info"><span class="prod-name">Visiting Cards</span><span class="prod-price">from ₹236</span><span class="prod-qty">Min.Qty : 100</span></div>
+        </div>
+
+        <div class="prod-card" data-name="letterheads" onclick="addToCart('Letterheads', 350)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=400&q=80" alt="Letterheads" /></div>
+          <div class="prod-info"><span class="prod-name">Letterheads</span><span class="prod-price">from ₹350</span><span class="prod-qty">Min.Qty : 100</span></div>
+        </div>
+
+        <div class="prod-card" data-name="envelopes" onclick="addToCart('Envelopes', 280)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80" alt="Envelopes" /></div>
+          <div class="prod-info"><span class="prod-name">Envelopes</span><span class="prod-price">from ₹280</span><span class="prod-qty">Min.Qty : 100</span></div>
+        </div>
+
+        <div class="prod-card" data-name="bill books" onclick="addToCart('Bill Books', 450)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&q=80" alt="Bill Books" /></div>
+          <div class="prod-info"><span class="prod-name">Bill Books</span><span class="prod-price">from ₹450</span><span class="prod-qty">Min.Qty : 5</span></div>
+        </div>
+
+        <div class="prod-card" data-name="invoice books" onclick="addToCart('Invoice Books', 490)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=400&q=80" alt="Invoice Books" /></div>
+          <div class="prod-info"><span class="prod-name">Invoice Books</span><span class="prod-price">from ₹490</span><span class="prod-qty">Min.Qty : 5</span></div>
+        </div>
+
+        <div class="prod-card" data-name="receipt books" onclick="addToCart('Receipt Books', 390)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=400&q=80" alt="Receipt Books" /></div>
+          <div class="prod-info"><span class="prod-name">Receipt Books</span><span class="prod-price">from ₹390</span><span class="prod-qty">Min.Qty : 5</span></div>
+        </div>
+
+        <div class="prod-card" data-name="id cards" onclick="addToCart('ID Cards', 180)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&q=80" alt="ID Cards" /></div>
+          <div class="prod-info"><span class="prod-name">ID Cards</span><span class="prod-price">from ₹180</span><span class="prod-qty">Min.Qty : 5</span></div>
+        </div>
+
+        <div class="prod-card" data-name="company files" onclick="addToCart('Company Files', 550)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" alt="Company Files" /></div>
+          <div class="prod-info"><span class="prod-name">Company Files</span><span class="prod-price">from ₹550</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+
+        <div class="prod-card" data-name="office stationery" onclick="addToCart('Office Stationery Kit', 799)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=400&q=80" alt="Office Stationery" /></div>
+          <div class="prod-info"><span class="prod-name">Office Stationery</span><span class="prod-price">from ₹799</span><span class="prod-qty">Min.Qty : 1</span></div>
+        </div>
+
+        <div class="prod-card" data-name="business folders" onclick="addToCart('Business Folders', 620)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=400&q=80" alt="Business Folders" /></div>
+          <div class="prod-info"><span class="prod-name">Business Folders</span><span class="prod-price">from ₹620</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Marketing & Advertising Printing -->
+    <section class="section-block" id="marketingSection">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">2. Marketing &amp; Advertising</div>
+          <h2 class="section-title">Flex, Vinyl &amp; Promo Print</h2>
+        </div>
+        <a href="#weddingSection" class="see-all-link">See all →</a>
+      </div>
+
+      <div class="carousel-row">
+        <div class="prod-card" data-name="pamphlets" onclick="addToCart('Pamphlets', 350)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=400&q=80" alt="Pamphlets" /></div>
+          <div class="prod-info"><span class="prod-name">Pamphlets</span><span class="prod-price">from ₹350</span><span class="prod-qty">Min.Qty : 500</span></div>
+        </div>
+
+        <div class="prod-card" data-name="flyers" onclick="addToCart('Flyers', 400)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80" alt="Flyers" /></div>
+          <div class="prod-info"><span class="prod-name">Flyers</span><span class="prod-price">from ₹400</span><span class="prod-qty">Min.Qty : 500</span></div>
+        </div>
+
+        <div class="prod-card" data-name="posters" onclick="addToCart('Posters', 150)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=400&q=80" alt="Posters" /></div>
+          <div class="prod-info"><span class="prod-name">Posters</span><span class="prod-price">from ₹150</span><span class="prod-qty">Min.Qty : 10</span></div>
+        </div>
+
+        <div class="prod-card" data-name="flex printing" onclick="addToCart('Flex Printing (per sq.ft)', 8)">
+          <span class="prod-badge">Bestseller</span>
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=400&q=80" alt="Flex Printing" /></div>
+          <div class="prod-info"><span class="prod-name">Flex Printing</span><span class="prod-price">₹8 / sq. ft.</span><span class="prod-qty">Custom Size</span></div>
+        </div>
+
+        <div class="prod-card" data-name="vinyl printing" onclick="addToCart('Vinyl Printing (per sq.ft)', 35)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=400&q=80" alt="Vinyl Printing" /></div>
+          <div class="prod-info"><span class="prod-name">Vinyl Printing</span><span class="prod-price">from ₹35 / sq.ft</span><span class="prod-qty">Custom Size</span></div>
+        </div>
+
+        <div class="prod-card" data-name="standee printing" onclick="addToCart('Standee Printing', 1200)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" alt="Standee" /></div>
+          <div class="prod-info"><span class="prod-name">Standee Printing</span><span class="prod-price">from ₹1,200</span><span class="prod-qty">Min.Qty : 1</span></div>
+        </div>
+
+        <div class="prod-card" data-name="sunboard printing" onclick="addToCart('Sunboard Printing', 299)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" alt="Sunboard" /></div>
+          <div class="prod-info"><span class="prod-name">Sunboard Printing</span><span class="prod-price">from ₹299</span><span class="prod-qty">Min.Qty : 1</span></div>
+        </div>
+
+        <div class="prod-card" data-name="glow sign board" onclick="addToCart('Glow Sign Board (per sq.ft)', 250)">
+          <span class="prod-badge popular">Popular</span>
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=400&q=80" alt="Glow Sign Board" /></div>
+          <div class="prod-info"><span class="prod-name">Glow Sign Board</span><span class="prod-price">₹250 / sq. ft.</span><span class="prod-qty">Custom Size</span></div>
+        </div>
+
+        <div class="prod-card" data-name="hoardings" onclick="addToCart('Hoardings Quote', 950)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=400&q=80" alt="Hoardings" /></div>
+          <div class="prod-info"><span class="prod-name">Hoardings</span><span class="prod-price">Quote on WA</span><span class="prod-qty">Custom Size</span></div>
+        </div>
+
+        <div class="prod-card" data-name="promotional banners" onclick="addToCart('Promotional Banners', 300)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=400&q=80" alt="Promotional Banners" /></div>
+          <div class="prod-info"><span class="prod-name">Promotional Banners</span><span class="prod-price">from ₹300</span><span class="prod-qty">Min.Qty : 1</span></div>
+        </div>
+
+        <div class="prod-card" data-name="danglers" onclick="addToCart('Danglers', 250)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=400&q=80" alt="Danglers" /></div>
+          <div class="prod-info"><span class="prod-name">Danglers</span><span class="prod-price">from ₹250</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="leaflets" onclick="addToCart('Leaflets', 320)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80" alt="Leaflets" /></div>
+          <div class="prod-info"><span class="prod-name">Leaflets</span><span class="prod-price">from ₹320</span><span class="prod-qty">Min.Qty : 500</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Wedding & Invitation Printing -->
+    <section class="section-block" id="weddingSection">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">3. Wedding &amp; Invitation Printing</div>
+          <h2 class="section-title">Shaadi &amp; Event Cards</h2>
+        </div>
+        <a href="#booksSection" class="see-all-link">See all →</a>
+      </div>
+
+      <div class="carousel-row">
+        <div class="prod-card" data-name="wedding cards" onclick="addToCart('Wedding Cards', 1500)">
+          <span class="prod-badge">Bestseller</span>
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" alt="Wedding Cards" /></div>
+          <div class="prod-info"><span class="prod-name">Wedding Cards</span><span class="prod-price">from ₹1,500</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="engagement cards" onclick="addToCart('Engagement Cards', 900)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80" alt="Engagement Cards" /></div>
+          <div class="prod-info"><span class="prod-name">Engagement Cards</span><span class="prod-price">from ₹900</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+
+        <div class="prod-card" data-name="birthday invitation cards" onclick="addToCart('Birthday Invitation Cards', 500)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=400&q=80" alt="Birthday Cards" /></div>
+          <div class="prod-info"><span class="prod-name">Birthday Invitation Cards</span><span class="prod-price">from ₹500</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+
+        <div class="prod-card" data-name="anniversary cards" onclick="addToCart('Anniversary Cards', 600)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" alt="Anniversary Cards" /></div>
+          <div class="prod-info"><span class="prod-name">Anniversary Cards</span><span class="prod-price">from ₹600</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+
+        <div class="prod-card" data-name="reception cards" onclick="addToCart('Reception Cards', 1100)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" alt="Reception Cards" /></div>
+          <div class="prod-info"><span class="prod-name">Reception Cards</span><span class="prod-price">from ₹1,100</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="religious invitation cards" onclick="addToCart('Religious Invitation Cards', 750)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80" alt="Religious Cards" /></div>
+          <div class="prod-info"><span class="prod-name">Religious Invitation Cards</span><span class="prod-price">from ₹750</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="shagun envelopes" onclick="addToCart('Shagun Envelopes', 450)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=400&q=80" alt="Shagun Envelopes" /></div>
+          <div class="prod-info"><span class="prod-name">Shagun Envelopes</span><span class="prod-price">from ₹450</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="wedding box printing" onclick="addToCart('Wedding Box Printing', 2200)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=400&q=80" alt="Wedding Box" /></div>
+          <div class="prod-info"><span class="prod-name">Wedding Box Printing</span><span class="prod-price">from ₹2,200</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Books & Educational Printing -->
+    <section class="section-block" id="booksSection">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">4. Books &amp; Educational Printing</div>
+          <h2 class="section-title">School, College &amp; Offset Books</h2>
+        </div>
+        <a href="#packagingSection" class="see-all-link">See all →</a>
+      </div>
+
+      <div class="carousel-row">
+        <div class="prod-card" data-name="book printing" onclick="addToCart('Book Printing', 1200)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80" alt="Book Printing" /></div>
+          <div class="prod-info"><span class="prod-name">Book Printing</span><span class="prod-price">from ₹1,200</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+
+        <div class="prod-card" data-name="notebook printing" onclick="addToCart('Notebook Printing', 850)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=400&q=80" alt="Notebook Printing" /></div>
+          <div class="prod-info"><span class="prod-name">Notebook Printing</span><span class="prod-price">from ₹850</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="school diaries" onclick="addToCart('School Diaries', 950)">
+          <span class="prod-badge">Bestseller</span>
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=400&q=80" alt="School Diaries" /></div>
+          <div class="prod-info"><span class="prod-name">School Diaries</span><span class="prod-price">from ₹950</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="question paper printing" onclick="addToCart('Question Paper Printing', 600)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=400&q=80" alt="Question Papers" /></div>
+          <div class="prod-info"><span class="prod-name">Question Paper Printing</span><span class="prod-price">from ₹600</span><span class="prod-qty">Min.Qty : 100</span></div>
+        </div>
+
+        <div class="prod-card" data-name="answer sheet printing" onclick="addToCart('Answer Sheet Printing', 700)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=400&q=80" alt="Answer Sheets" /></div>
+          <div class="prod-info"><span class="prod-name">Answer Sheet Printing</span><span class="prod-price">from ₹700</span><span class="prod-qty">Min.Qty : 100</span></div>
+        </div>
+
+        <div class="prod-card" data-name="school prospectus" onclick="addToCart('School Prospectus', 1400)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80" alt="School Prospectus" /></div>
+          <div class="prod-info"><span class="prod-name">School Prospectus</span><span class="prod-price">from ₹1,400</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="magazine printing" onclick="addToCart('Magazine Printing', 1800)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=400&q=80" alt="Magazine Printing" /></div>
+          <div class="prod-info"><span class="prod-name">Magazine Printing</span><span class="prod-price">from ₹1,800</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+
+        <div class="prod-card" data-name="catalogue printing" onclick="addToCart('Catalogue Printing', 675)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80" alt="Catalogue Printing" /></div>
+          <div class="prod-info"><span class="prod-name">Catalogue Printing</span><span class="prod-price">from ₹675</span><span class="prod-qty">Min.Qty : 5</span></div>
+        </div>
+
+        <div class="prod-card" data-name="newspaper printing" onclick="addToCart('Newspaper Printing', 1500)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=400&q=80" alt="Newspaper Printing" /></div>
+          <div class="prod-info"><span class="prod-name">Newspaper Printing</span><span class="prod-price">Quote on WA</span><span class="prod-qty">Bulk Offset</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Packaging & Label Printing -->
+    <section class="section-block" id="packagingSection">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">5. Packaging &amp; Label Printing</div>
+          <h2 class="section-title">Bags, Stickers &amp; Labels</h2>
+        </div>
+        <a href="#footerInfo" class="see-all-link">Contact →</a>
+      </div>
+
+      <div class="carousel-row">
+        <div class="prod-card" data-name="personalized tote bags" onclick="addToCart('Personalized Tote Bags', 239)">
+          <span class="prod-badge popular">Popular</span>
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=400&q=80" alt="Tote Bags" /></div>
+          <div class="prod-info"><span class="prod-name">Personalized Tote Bags</span><span class="prod-price">from ₹239</span><span class="prod-qty">Min.Qty : 1</span></div>
+        </div>
+
+        <div class="prod-card" data-name="product packaging labels" onclick="addToCart('Product Packaging Labels', 316)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=400&q=80" alt="Packaging Labels" /></div>
+          <div class="prod-info"><span class="prod-name">Packaging Labels</span><span class="prod-price">from ₹316</span><span class="prod-qty">Min.Qty : 50</span></div>
+        </div>
+
+        <div class="prod-card" data-name="custom boxes" onclick="addToCart('Custom Product Boxes', 750)">
+          <div class="prod-img-box"><img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=400&q=80" alt="Boxes" /></div>
+          <div class="prod-info"><span class="prod-name">Custom Boxes</span><span class="prod-price">from ₹750</span><span class="prod-qty">Min.Qty : 25</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Footer (SVG icons, no emojis) -->
+    <footer class="footer" id="footerInfo">
+      <h4>Renu Press &amp; Advertising Agency</h4>
+      <p>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Near Issar Nursing Home, Gandhi Path, Naya Bazar, Saharsa – 852201, Bihar
+      </p>
+      <p>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Pan Bihar Service Available
+      </p>
+      <p>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Open Daily: 8:00 AM – 10:00 PM
+      </p>
+      <p>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        Call / WhatsApp: +91 84016 45140
+      </p>
+
+      <div class="footer-links">
+        <a href="tel:+918401645140" class="footer-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call Now
+        </a>
+        <a href="https://wa.me/918401645140?text=Hello%20Renu%20Press!" class="footer-pill" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
+          WhatsApp
+        </a>
+        <a href="#businessSection" class="footer-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Services
+        </a>
+      </div>
+
+      <div class="footer-copy">
+        © 2026 Renu Press &amp; Advertising Agency, Saharsa. All rights reserved.
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/918401645140?text=Hi%20Renu%20Press,%20I%20want%20to%20enquire%20about%20printing%20services."
+    class="whatsapp-float"
+    target="_blank"
+    aria-label="Chat on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.15-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+  </a>
+
+  <!-- Backdrop -->
+  <div class="drawer-backdrop" id="backdrop"></div>
+
+  <!-- Left Menu Drawer (SVG Icons) -->
+  <aside class="drawer left" id="menuDrawer">
+    <div class="drawer-header">
+      <h3>Renu Press Menu</h3>
+      <button class="close-btn" id="menuCloseBtn">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <a href="#" class="menu-link" onclick="closeAll()">
+        <span class="menu-link-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B2BA6" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          Home
+        </span><span>›</span>
+      </a>
+      <a href="#businessSection" class="menu-link" onclick="closeAll()">
+        <span class="menu-link-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+          Business &amp; Offices
+        </span><span>›</span>
+      </a>
+      <a href="#marketingSection" class="menu-link" onclick="closeAll()">
+        <span class="menu-link-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B2BA6" stroke-width="2"><path d="M21 5L9 11H4a2 2 0 00-2 2v2a2 2 0 002 2h5l12 6V5z"/></svg>
+          Marketing &amp; Advertising
+        </span><span>›</span>
+      </a>
+      <a href="#weddingSection" class="menu-link" onclick="closeAll()">
+        <span class="menu-link-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+          Wedding &amp; Invitation
+        </span><span>›</span>
+      </a>
+      <a href="#booksSection" class="menu-link" onclick="closeAll()">
+        <span class="menu-link-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B2BA6" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          Books &amp; Educational
+        </span><span>›</span>
+      </a>
+      <a href="#packagingSection" class="menu-link" onclick="closeAll()">
+        <span class="menu-link-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F28B30" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          Packaging &amp; Labels
+        </span><span>›</span>
+      </a>
+      <a href="tel:+918401645140" class="menu-link">
+        <span class="menu-link-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B2BA6" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call: 08401645140
+        </span><span>›</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Cart Drawer -->
+  <aside class="drawer right" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your Order Cart</h3>
+      <button class="close-btn" id="cartCloseBtn">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer">
+      <p style="color:#666; font-size:13px; text-align:center; margin-top:30px;">Your cart is empty.</p>
+    </div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:10px;">
+        <span>Estimated Total:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="checkout-wa-btn" onclick="orderOnWhatsApp()">Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Added to cart!</div>
+
+  <script>
+    const cart = [];
+
+    const menuDrawer = document.getElementById('menuDrawer');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const backdrop = document.getElementById('backdrop');
+    const searchBarWrap = document.getElementById('searchBarWrap');
+    const searchInput = document.getElementById('searchInput');
+
+    document.getElementById('menuOpenBtn').onclick = () => {
+      menuDrawer.classList.add('open');
+      backdrop.classList.add('open');
+    };
+
+    document.getElementById('cartOpenBtn').onclick = () => {
+      renderCart();
+      cartDrawer.classList.add('open');
+      backdrop.classList.add('open');
+    };
+
+    document.getElementById('menuCloseBtn').onclick = closeAll;
+    document.getElementById('cartCloseBtn').onclick = closeAll;
+    backdrop.onclick = closeAll;
+
+    function closeAll() {
+      menuDrawer.classList.remove('open');
+      cartDrawer.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('searchToggleBtn').onclick = () => {
+      searchBarWrap.classList.toggle('active');
+      if (searchBarWrap.classList.contains('active')) searchInput.focus();
+    };
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.prod-card, .essential-card').forEach(card => {
+        const text = (card.dataset.name + ' ' + card.innerText).toLowerCase();
+        card.style.display = text.includes(term) ? 'flex' : 'none';
+      });
+    });
+
+    function quickFilter(keyword) {
+      searchBarWrap.classList.add('active');
+      searchInput.value = keyword;
+      searchInput.dispatchEvent(new Event('input'));
+      scrollToSection('essentialsSection');
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      document.getElementById('cartCount').innerText = cart.length;
+      showToast(`${name} added to cart`);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      document.getElementById('cartCount').innerText = cart.length;
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const totalEl = document.getElementById('cartTotal');
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:#666; font-size:13px; text-align:center; margin-top:30px;">Your cart is empty.</p>';
+        totalEl.innerText = '₹0';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h5>${item.name}</h5>
+              <p>₹${item.price}</p>
+            </div>
+            <button class="remove-item" onclick="removeFromCart(${idx})">Remove</button>
+          </div>
+        `;
+      }).join('');
+      totalEl.innerText = '₹' + total;
+    }
+
+    function orderOnWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Please add an item first!');
+        return;
+      }
+      const itemsText = cart.map((i, n) => `${n + 1}. ${i.name} (₹${i.price})`).join('%0A');
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      const url = `https://wa.me/918401645140?text=Hello%20Renu%20Press!%20I%20want%20to%20order:%0A${itemsText}%0A%0ATotal:%20₹${total}`;
+      window.open(url, '_blank');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+  </script>
+</body>
+</html>
